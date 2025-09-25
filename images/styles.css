@@ -1,0 +1,338 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #f0f0f0, #e6e6e6); /* fundo com contraste */
+    color: #333;
+    line-height: 1.5;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background-color: #ff6b00;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* Ícone de carrinho */
+.cart-icon {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: #fff; /* contraste com laranja */
+    color: #ff6b00;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.cart-icon:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.cart-count {
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 5px;
+}
+
+header nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+header nav a:hover {
+    text-decoration: underline;
+}
+
+/* Ajuste do main para header fixo */
+main.container {
+    max-width: 1200px;
+    margin: 140px auto 20px auto;
+    padding: 0 20px;
+}
+
+/* ============================================
+   Correção para header fixo cobrindo o conteúdo
+   Quando o usuário clica no menu de navegação,
+   o navegador rola até a seção correspondente,
+   mas como o header é fixo, parte do topo fica
+   escondida. 
+   Usamos "scroll-margin-top" para criar uma
+   margem invisível no início da rolagem.
+   ============================================ */
+section, .category {
+    scroll-margin-top: 140px; /* altura aproximada do header fixo */
+}
+
+/* Seções */
+.category {
+    margin-bottom: 50px;
+}
+
+.category h2 {
+    margin-bottom: 20px;
+    color: #ff6b00;
+}
+
+/* Grid */
+.menu-item-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+}
+
+/* Cards */
+.menu-item {
+    display: flex;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    min-height: 180px;
+    align-items: center;
+    gap: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.menu-item:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(255,107,0,0.4);
+}
+
+.menu-item img {
+    width: 150px;
+    height: auto;
+    border-radius: 8px;
+}
+
+/* Conteúdo dentro do card */
+.menu-item .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.menu-item h3 {
+    margin-bottom: 10px;
+    color: #ff6b00;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.menu-item p {
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.menu-item span {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+/* Botão comprar */
+.buy-btn {
+    padding: 10px 18px;
+    background: linear-gradient(90deg, #ff6b00, #ff8533);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(255,107,0,0.3);
+}
+
+.buy-btn:hover {
+    background: linear-gradient(90deg, #e65c00, #ff944d);
+    transform: scale(1.05);
+    box-shadow: 0 6px 15px rgba(230,92,0,0.5);
+}
+footer.footer {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 20px 10px;
+    margin-top: 40px;
+    border-top: 4px solid #ff6b00;
+}
+
+footer.footer p {
+    margin-bottom: 10px;
+    font-size: 0.95rem;
+}
+
+footer.footer .social-icons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+footer.footer .social-icons a {
+    color: #fff;
+    font-size: 1.3rem;
+    transition: color 0.3s, transform 0.3s;
+}
+
+footer.footer .social-icons a:hover {
+    color: #ff6b00;
+    transform: scale(1.2);
+}
+
+
+/* ========================= */
+/*       RESPONSIVIDADE      */
+/* ========================= */
+
+/* Tablets (até 1024px) */
+@media (max-width: 1024px) {
+    .menu-item-list {
+        grid-template-columns: 1fr 1fr; /* 2 colunas */
+        gap: 20px;
+    }
+    header h1 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Celulares (até 768px) */
+@media (max-width: 768px) {
+    .menu-item-list {
+        grid-template-columns: 1fr; /* 1 coluna */
+    }
+    .menu-item {
+        flex-direction: column; /* imagem em cima do texto */
+        text-align: center;
+    }
+    .menu-item img {
+        width: 100%;
+        max-width: 250px; /* limita tamanho */
+    }
+    header {
+        height: auto;
+        padding: 15px;
+    }
+    header h1 {
+        font-size: 1.5rem;
+    }
+    header nav a {
+        margin: 0 8px;
+        font-size: 0.9rem;
+    }
+}
+
+/* =======================================================================
+   DOCUMENTAÇÃO DO CSS - MELHORIAS E RESPONSIVIDADE
+   =======================================================================
+
+1. Reset global
+   - Zera margens e paddings, aplica box-sizing: border-box
+   - Facilita cálculo de medidas e garante consistência entre navegadores.
+
+2. Body
+   - Fonte: Arial, sans-serif para leitura simples.
+   - Fundo: gradiente claro (linear-gradient) para dar contraste suave.
+   - Cor de texto: #333 para bom contraste.
+   - Line-height: 1.5 para maior legibilidade.
+
+3. Header fixo
+   - position: fixed; sempre no topo da página.
+   - altura: 120px, largura total (100%).
+   - cor sólida laranja (#ff6b00).
+   - sombra inferior (box-shadow) para separação visual do conteúdo.
+   - z-index: 1000 mantém o header acima dos outros elementos.
+
+4. Espaço para o header
+   - main.container usa margin-top maior (140px) para evitar sobreposição.
+
+5. Seções (category)
+   - margin-bottom grande para separar visualmente as categorias.
+   - Títulos h2 usam a mesma cor laranja (#ff6b00) para consistência.
+
+6. Grid (menu-item-list)
+   - Usa display: grid com 2 colunas em desktops.
+   - gap de 30px garante espaçamento consistente entre cards.
+
+7. Cards (menu-item)
+   - Fundo branco (#fff) para contraste.
+   - Padding interno de 20px e border-radius de 12px para bordas suaves.
+   - box-shadow cria profundidade e destaque sobre o fundo.
+   - Transições aplicadas (transform, box-shadow) para animação suave.
+   - Hover: eleva o card (translateY) e adiciona sombra laranja.
+
+8. Imagens dentro dos cards
+   - width: 150px fixo em desktops.
+   - border-radius: 8px para harmonizar com cantos arredondados.
+   - Em telas pequenas: largura 100%, com limite de 250px.
+
+9. Conteúdo do card
+   - Flexbox em coluna para alinhar título, descrição, preço e botão.
+
+10. Título do card (h3)
+   - Cor laranja (#ff6b00).
+   - text-shadow sutil para aumentar contraste e destaque no fundo branco.
+
+11. Botão Comprar (buy-btn)
+   - Padding interno maior para conforto no clique.
+   - Gradiente laranja para aparência moderna.
+   - Border-radius arredondado (8px).
+   - Sombra própria (box-shadow) para dar profundidade.
+   - Hover: muda gradiente para mais escuro, aumenta levemente (scale),
+     e sombra mais intensa para reforçar destaque.
+
+12. Responsividade
+   - Tablets (até 1024px):
+       * Grid continua com 2 colunas, gap reduzido.
+       * Fontes do header diminuídas.
+   - Celulares (até 768px):
+       * Grid vira 1 coluna (cards em bloco).
+       * Cards mudam flex-direction para column (imagem em cima, texto embaixo).
+       * Imagem ocupa 100% da largura do card, limitada a 250px.
+       * Header ajusta altura automática e fontes menores.
+       * Links do menu reduzem espaçamento e tamanho.
+
+13. Boas práticas
+   - Animações usam transform (melhor desempenho com GPU).
+   - Sombras e gradientes equilibrados para não pesar visualmente.
+   - Layout adaptável: funciona em desktop, tablet e celular.
+
+14. Acessibilidade (observação)
+   - O contraste laranja (#ff6b00) sobre branco é alto e chamativo.
+   - Recomenda-se validar contraste em ferramentas WCAG para níveis AA/AAA
+     caso o projeto tenha exigências de acessibilidade.
+
+======================================================================= */
+
+
+
+
+
